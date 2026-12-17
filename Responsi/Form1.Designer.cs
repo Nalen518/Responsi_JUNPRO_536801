@@ -1,0 +1,190 @@
+﻿namespace Responsi
+{
+    partial class Form1
+    {
+        private System.ComponentModel.IContainer components = null;
+
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null)) components.Dispose();
+            base.Dispose(disposing);
+        }
+
+
+        private void InitializeComponent()
+        {
+            lb_logo = new Label();
+            lb_title = new Label();
+            lb_sec1 = new Label();
+            lb_name = new Label();
+            lb_project = new Label();
+            lb_status = new Label();
+            tb_name = new TextBox();
+            cb_project = new ComboBox();
+            cb_kontrak = new ComboBox();
+            lb_sec2 = new Label();
+            lb_feature = new Label();
+            lb_bugs = new Label();
+            tb_feature = new TextBox();
+            tb_bugs = new TextBox();
+            lb_hint1 = new Label();
+            lb_hint2 = new Label();
+            bt_insert = new Button();
+            bt_update = new Button();
+            bt_delete = new Button();
+            lb_sec3 = new Label();
+            dg_display = new DataGridView();
+            ((System.ComponentModel.ISupportInitialize)dg_display).BeginInit();
+            SuspendLayout();
+            lb_logo.Name = "lb_logo";
+            lb_logo.Location = new Point(30, 15);
+            lb_logo.Size = new Size(110, 60);
+            lb_logo.Text = "LOGO";
+            lb_logo.BorderStyle = BorderStyle.FixedSingle;
+            lb_logo.TextAlign = ContentAlignment.MiddleCenter;
+            lb_logo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lb_title.Name = "lb_title";
+            lb_title.Location = new Point(170, 28);
+            lb_title.Size = new Size(560, 35);
+            lb_title.Text = "Developer Team Performance Tracker";
+            lb_title.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lb_sec1.Name = "lb_sec1";
+            lb_sec1.Location = new Point(30, 90);
+            lb_sec1.Size = new Size(300, 20);
+            lb_sec1.Text = "DEVELOPER DATA";
+            lb_sec1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lb_name.Name = "lb_name";
+            lb_name.Location = new Point(30, 120);
+            lb_name.Size = new Size(120, 23);
+            lb_name.Text = "Developer Name";
+            lb_project.Name = "lb_project";
+            lb_project.Location = new Point(30, 152);
+            lb_project.Size = new Size(120, 23);
+            lb_project.Text = "Select Project";
+            lb_status.Name = "lb_status";
+            lb_status.Location = new Point(30, 184);
+            lb_status.Size = new Size(120, 23);
+            lb_status.Text = "Contract Status";
+            tb_name.Name = "tb_name";
+            tb_name.Location = new Point(170, 117);
+            tb_name.Size = new Size(260, 23);
+            cb_project.Name = "cb_project";
+            cb_project.Location = new Point(170, 149);
+            cb_project.Size = new Size(260, 23);
+            cb_project.DropDownStyle = ComboBoxStyle.DropDownList;
+            cb_kontrak.Name = "cb_kontrak";
+            cb_kontrak.Location = new Point(170, 181);
+            cb_kontrak.Size = new Size(260, 23);
+            cb_kontrak.DropDownStyle = ComboBoxStyle.DropDownList;
+            lb_sec2.Name = "lb_sec2";
+            lb_sec2.Location = new Point(30, 222);
+            lb_sec2.Size = new Size(300, 20);
+            lb_sec2.Text = "PERFORMANCE DATA";
+            lb_sec2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lb_feature.Name = "lb_feature";
+            lb_feature.Location = new Point(30, 252);
+            lb_feature.Size = new Size(120, 23);
+            lb_feature.Text = "Features Done";
+            lb_bugs.Name = "lb_bugs";
+            lb_bugs.Location = new Point(30, 284);
+            lb_bugs.Size = new Size(120, 23);
+            lb_bugs.Text = "Bug Count";
+            tb_feature.Name = "tb_feature";
+            tb_feature.Location = new Point(170, 249);
+            tb_feature.Size = new Size(80, 23);
+            tb_bugs.Name = "tb_bugs";
+            tb_bugs.Location = new Point(170, 281);
+            tb_bugs.Size = new Size(80, 23);
+            lb_hint1.Name = "lb_hint1";
+            lb_hint1.Location = new Point(260, 252);
+            lb_hint1.Size = new Size(260, 23);
+            lb_hint1.Text = "(number of features completed)";
+            lb_hint2.Name = "lb_hint2";
+            lb_hint2.Location = new Point(260, 284);
+            lb_hint2.Size = new Size(260, 23);
+            lb_hint2.Text = "(number of bugs found)";
+            bt_insert.Name = "bt_insert";
+            bt_insert.Location = new Point(30, 325);
+            bt_insert.Size = new Size(180, 35);
+            bt_insert.Text = "INSERT";
+            bt_insert.Click += bt_insert_Click;
+            bt_update.Name = "bt_update";
+            bt_update.Location = new Point(300, 325);
+            bt_update.Size = new Size(180, 35);
+            bt_update.Text = "UPDATE";
+            bt_update.Click += bt_update_Click;
+            bt_delete.Name = "bt_delete";
+            bt_delete.Location = new Point(570, 325);
+            bt_delete.Size = new Size(180, 35);
+            bt_delete.Text = "DELETE";
+            bt_delete.Click += bt_delete_Click;
+            lb_sec3.Name = "lb_sec3";
+            lb_sec3.Location = new Point(30, 378);
+            lb_sec3.Size = new Size(300, 20);
+            lb_sec3.Text = "TEAM PERFORMANCE LIST";
+            lb_sec3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dg_display.Name = "dg_display";
+            dg_display.Location = new Point(30, 402);
+            dg_display.Size = new Size(720, 220);
+            dg_display.ReadOnly = true;
+            dg_display.AllowUserToAddRows = false;
+            dg_display.RowHeadersVisible = false;
+            dg_display.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dg_display.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(780, 640);
+            Controls.Add(lb_logo);
+            Controls.Add(lb_title);
+            Controls.Add(lb_sec1);
+            Controls.Add(lb_name);
+            Controls.Add(lb_project);
+            Controls.Add(lb_status);
+            Controls.Add(tb_name);
+            Controls.Add(cb_project);
+            Controls.Add(cb_kontrak);
+            Controls.Add(lb_sec2);
+            Controls.Add(lb_feature);
+            Controls.Add(lb_bugs);
+            Controls.Add(tb_feature);
+            Controls.Add(tb_bugs);
+            Controls.Add(lb_hint1);
+            Controls.Add(lb_hint2);
+            Controls.Add(bt_insert);
+            Controls.Add(bt_update);
+            Controls.Add(bt_delete);
+            Controls.Add(lb_sec3);
+            Controls.Add(dg_display);
+            Name = "Form1";
+            Text = "Developer Team Performance Tracker";
+            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)dg_display).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+
+        private Label lb_logo;
+        private Label lb_title;
+        private Label lb_sec1;
+        private Label lb_name;
+        private Label lb_project;
+        private Label lb_status;
+        private TextBox tb_name;
+        private ComboBox cb_project;
+        private ComboBox cb_kontrak;
+        private Label lb_sec2;
+        private Label lb_feature;
+        private Label lb_bugs;
+        private TextBox tb_feature;
+        private TextBox tb_bugs;
+        private Label lb_hint1;
+        private Label lb_hint2;
+        private Button bt_insert;
+        private Button bt_update;
+        private Button bt_delete;
+        private Label lb_sec3;
+        private DataGridView dg_display;
+    }
+}
