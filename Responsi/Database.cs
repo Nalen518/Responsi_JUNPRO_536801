@@ -29,7 +29,7 @@ namespace Responsi
 
 
         public DataTable GetProjects() =>
-            Query("select id_project, project_name from project order by id_project");
+            Query("select * from select_project()");
 
 
         public void Insert(int project, Developer d) =>

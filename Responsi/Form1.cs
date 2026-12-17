@@ -1,3 +1,6 @@
+using System.Data;
+
+
 namespace Responsi
 {
     public partial class Form1 : Form
@@ -28,7 +31,16 @@ namespace Responsi
 
         private void RefreshData()
         {
-            dg_display.DataSource = db.GetDevelopers();
+            DataTable table = db.GetDevelopers();
+            table.Columns.Add("score", typeof(decimal));
+            table.Columns.Add("total_salary", typeof(decimal));
+            foreach (DataRow row in table.Rows)
+            {
+                Developer d = FromRow(row);
+                row["score"] = d.CalculateScore();          
+                row["total_salary"] = d.CalculateSalary();  
+            }
+            dg_display.DataSource = table;
             dg_display.Columns["id_dev"]!.Visible = false;
             dg_display.Columns["id_project"]!.Visible = false;
             dg_display.Columns["dev_name"]!.HeaderText = "Developer Name";
@@ -36,8 +48,36 @@ namespace Responsi
             dg_display.Columns["project_name"]!.HeaderText = "Project";
             dg_display.Columns["features_completed"]!.HeaderText = "Features Done";
             dg_display.Columns["bug_count"]!.HeaderText = "Bug Count";
+            dg_display.Columns["score"]!.HeaderText = "Score";
+            dg_display.Columns["score"]!.DefaultCellStyle.Format = "N0";
+            dg_display.Columns["total_salary"]!.HeaderText = "Total Salary";
+            dg_display.Columns["total_salary"]!.DefaultCellStyle.Format = "N0";
             dg_display.ClearSelection();
             selectedId = null;
+        }
+
+
+        private static Developer FromRow(DataRow row) => Developer.Create(
+            (string)row["contract_status"], (string)row["dev_name"],
+            (int)row["features_completed"], (int)row["bug_count"]);
+
+
+        // Total salary of one project must not be more than its budget
+        private void CheckBudget(int projectId, Developer candidate, int? editingId)
+        {
+            decimal total = candidate.CalculateSalary();
+            foreach (DataRow row in db.GetDevelopers().Rows)
+            {
+                if ((int)row["id_project"] != projectId) continue;
+                if (editingId == (int)row["id_dev"]) continue; // do not count the old data twice
+                total += FromRow(row).CalculateSalary();
+            }
+
+
+            decimal budget = (decimal)((DataRowView)cb_project.SelectedItem!)["budget"];
+            if (total > budget)
+                throw new InvalidOperationException(
+                    $"Budget shortfall. Total salary would be Rp{total:N0}, budget is Rp{budget:N0}.");
         }
 
 
@@ -56,11 +96,7 @@ namespace Responsi
                 throw new ArgumentException("Features and bugs must be whole numbers.");
 
 
-            Developer d = status == "Freelance" ? new FreelanceDeveloper() : new FulltimeDeveloper();
-            d.Name = tb_name.Text;
-            d.FeaturesCompleted = features;
-            d.BugCount = bugs;
-            return d;
+            return Developer.Create(status, tb_name.Text, features, bugs);
         }
 
 
@@ -92,7 +128,10 @@ namespace Responsi
 
         private void bt_insert_Click(object? sender, EventArgs e) => Run(() =>
         {
-            db.Insert(ReadProject(), ReadDeveloper());
+            int project = ReadProject();
+            Developer d = ReadDeveloper();
+            CheckBudget(project, d, null);
+            db.Insert(project, d);
             RefreshData();
             ClearInputs();
         });
@@ -101,7 +140,10 @@ namespace Responsi
         private void bt_update_Click(object? sender, EventArgs e) => Run(() =>
         {
             if (selectedId is not int id) throw new ArgumentException("Click a row first.");
-            db.Update(id, ReadProject(), ReadDeveloper());
+            int project = ReadProject();
+            Developer d = ReadDeveloper();
+            CheckBudget(project, d, id);
+            db.Update(id, project, d);
             RefreshData();
             ClearInputs();
         });
