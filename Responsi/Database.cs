@@ -8,7 +8,7 @@ namespace Responsi
     {
        
         private readonly string connString =
-            "Host=localhost;Port=3000;Username=postgres;Password=YOUR_PASSWORD;Database=Praktikum";
+            "Host=localhost;Port=3000;Username=postgres;Password=YOUR_PASSWORD;Database=responsi";
 
 
         private DataTable Query(string sql, params (string Name, object Value)[] args)
